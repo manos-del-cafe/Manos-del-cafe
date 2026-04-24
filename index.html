@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manos del Café | Juego interactivo</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f7ead7, #d8b28c);
+      color: #3b2415;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #4b2e1e;
+      color: #fff8ec;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .hero {
+      padding: 50px 20px;
+      text-align: center;
+      background: linear-gradient(rgba(75, 46, 30, 0.65), rgba(75, 46, 30, 0.65)),
+        url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1400&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #fff8ec;
+    }
+
+    .hero h2 {
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      max-width: 750px;
+      margin: 0 auto 25px;
+      line-height: 1.7;
+      font-size: 1.05rem;
+    }
+
+    .btn {
+      background: #c47a3c;
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #9c5524;
+      transform: scale(1.05);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #fff8ec;
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(59, 36, 21, 0.15);
+    }
+
+    .card h3 {
+      color: #7a421f;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .card p {
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .game-section {
+      background: #fff8ec;
+      border-radius: 25px;
+      padding: 35px;
+      box-shadow: 0 10px 25px rgba(59, 36, 21, 0.18);
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .game-section h2 {
+      color: #4b2e1e;
+      margin-bottom: 15px;
+      font-size: 2rem;
+    }
+
+    .game-intro {
+      max-width: 750px;
+      margin: 0 auto 25px;
+      line-height: 1.7;
+    }
+
+    .question-box {
+      background: #f1dfc5;
+      padding: 25px;
+      border-radius: 20px;
+      margin-top: 25px;
+    }
+
+    #question {
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      font-weight: bold;
+    }
+
+    .answers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .answer-btn {
+      background: #fff8ec;
+      border: 2px solid #c47a3c;
+      color: #3b2415;
+      padding: 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .answer-btn:hover {
+      background: #c47a3c;
+      color: white;
+    }
+
+    .correct {
+      background: #8aa35b !important;
+      color: white !important;
+      border-color: #8aa35b !important;
+    }
+
+    .incorrect {
+      background: #b94e38 !important;
+      color: white !important;
+      border-color: #b94e38 !important;
+    }
+
+    #feedback {
+      font-weight: bold;
+      margin: 15px 0;
+      min-height: 24px;
+    }
+
+    .score-board {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .score-board span {
+      background: #4b2e1e;
+      color: #fff8ec;
+      padding: 10px 18px;
+      border-radius: 20px;
+    }
+
+    .result-box {
+      display: none;
+      background: #f1dfc5;
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 25px;
+    }
+
+    .result-box h3 {
+      font-size: 1.8rem;
+      color: #7a421f;
+      margin-bottom: 15px;
+    }
+
+    .result-box p {
+      line-height: 1.7;
+      max-width: 750px;
+      margin: 0 auto 20px;
+    }
+
+    .product-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background: #fff8ec;
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(59, 36, 21, 0.15);
+    }
+
+    .product-card h2 {
+      color: #4b2e1e;
+      margin-bottom: 15px;
+    }
+
+    .product-card p {
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #c47a3c;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 20px;
+      margin: 5px 5px 10px 0;
+      font-size: 0.9rem;
+    }
+
+    .mission-vision {
+      background: #4b2e1e;
+      color: #fff8ec;
+      border-radius: 25px;
+      padding: 35px;
+      margin-bottom: 40px;
+    }
+
+    .mission-vision h2 {
+      margin-bottom: 15px;
+      color: #ffd9ad;
+    }
+
+    .mission-vision p {
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #3b2415;
+      color: #fff8ec;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .hero h2 {
+        font-size: 1.7rem;
+      }
+
+      .game-section {
+        padding: 25px 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Manos del Café</h1>
+    <p>Una experiencia interactiva que celebra el café costarricense, las familias productoras y las manos que nos unen detrás de cada taza.</p>
+  </header>
+
+  <section class="hero">
+    <h2>Juego: Descubre el corazón del café</h2>
+    <p>Responde preguntas sobre el café, su origen, su proceso y el valor humano que existe detrás de cada producto. Más que aprender datos, este juego busca conectar con la historia, el esfuerzo y la cultura cafetalera de Costa Rica.</p>
+    <button class="btn" onclick="scrollToGame()">Comenzar juego</button>
+  </section>
+
+  <main>
+    <section class="info-grid">
+      <article class="card">
+        <h3>Origen</h3>
+        <p>El café presentado proviene de Tarrazú, San José, una zona reconocida por su tradición cafetalera y por la calidad de sus granos. Este origen representa el trabajo de productores que mantienen viva una parte importante de la identidad costarricense.</p>
+      </article>
+
+      <article class="card">
+        <h3>Características del café</h3>
+        <p>La variedad utilizada es Catauí rojo, con tueste medio y proceso natural. Estos elementos ayudan a resaltar el perfil sensorial del café y muestran cómo cada decisión en la producción influye en la experiencia final.</p>
+      </article>
+
+      <article class="card">
+        <h3>Experiencia emocional</h3>
+        <p>El evento se enfoca en el vínculo humano. La idea central es reconocer las manos que trabajan, cuidan y comparten el café, generando empatía hacia los pequeños productores y sus familias.</p>
+      </article>
+    </section>
+
+    <section class="game-section" id="game">
+      <h2>Trivia cafetalera</h2>
+      <p class="game-intro">Lee cada pregunta y selecciona la respuesta correcta. Al final recibirás un mensaje según tu resultado, relacionado con el valor cultural y emocional del café.</p>
+
+      <div class="score-board">
+        <span>Pregunta: <span id="questionNumber">1</span>/8</span>
+        <span>Puntaje: <span id="score">0</span></span>
+      </div>
+
+      <div class="question-box" id="quizBox">
+        <p id="question"></p>
+        <div class="answers" id="answers"></div>
+        <p id="feedback"></p>
+        <button class="btn" id="nextBtn" onclick="nextQuestion()" style="display: none;">Siguiente</button>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <h3 id="resultTitle"></h3>
+        <p id="resultText"></p>
+        <button class="btn" onclick="restartGame()">Jugar otra vez</button>
+      </div>
+    </section>
+
+    <section class="product-section">
+      <article class="product-card">
+        <h2>Producto destacado</h2>
+        <span class="badge">Café molido</span>
+        <span class="badge">Aceite de coco</span>
+        <span class="badge">Glicerina</span>
+        <p><strong>Descripción:</strong> Jabón artesanal de glicerina con café molido y aceite de coco.</p>
+        <p><strong>Función:</strong> Limpia, exfolia suavemente y deja la piel hidratada.</p>
+        <p>Este producto demuestra que el café puede ir más allá de la taza y convertirse en una experiencia creativa, sensorial y útil para el cuidado personal.</p>
+      </article>
+
+      <article class="product-card">
+        <h2>Modo de uso y precauciones</h2>
+        <p><strong>Modo de uso:</strong> Aplicar sobre la piel húmeda, masajear suavemente y enjuagar con agua.</p>
+        <p><strong>Precauciones:</strong> Uso externo. Evitar el contacto con los ojos. Suspender su uso si se presenta irritación.</p>
+        <p>El cuidado también forma parte de la experiencia, por eso es importante utilizar el producto correctamente y valorar los ingredientes artesanales que lo componen.</p>
+      </article>
+    </section>
+
+    <section class="mission-vision">
+      <h2>Misión</h2>
+      <p>Crear y producir experiencias y eventos alrededor del café que conecten a las personas con la cultura cafetalera costarricense, promoviendo y apoyando a productores de todas las escalas. La fundación busca impulsar el consumo responsable y creativo del café, destacando su versatilidad y generando oportunidades para quienes trabajan con este grano que une a las familias del país.</p>
+
+      <h2>Visión</h2>
+      <p>Ser la empresa líder en experiencias y eventos de café en Costa Rica, reconocida por conectar la cultura cafetalera con nuevas audiencias de forma creativa e innovadora. La aspiración es posicionar el café como un elemento de identidad, inspiración y oportunidad, llevando su valor más allá de la taza y generando impacto positivo para productores, marcas y comunidades.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Manos del Café | Las manos que cultivan, crean y unen a Costa Rica.</p>
+  </footer>
+
+  <script>
+    const questions = [
+      {
+        question: "¿Dónde se ubica el origen del café utilizado por Manos del Café?",
+        answers: ["Turrialba, Cartago", "Tarrazú, San José", "Grecia, Alajuela", "Santa Bárbara, Heredia"],
+        correct: 1,
+        explanation: "Correcto. El café proviene de Tarrazú, San José, una zona reconocida por su tradición cafetalera."
+      },
+      {
+        question: "¿Cuál es la variedad del café presentada en esta experiencia?",
+        answers: ["Geisha", "Bourbon amarillo", "Catauí rojo", "Typica"],
+        correct: 2,
+        explanation: "Correcto. La variedad es Catauí rojo, una variedad importante dentro de la producción cafetalera."
+      },
+      {
+        question: "¿Qué tipo de tueste tiene el café?",
+        answers: ["Tueste claro", "Tueste medio", "Tueste oscuro", "Tueste italiano"],
+        correct: 1,
+        explanation: "Correcto. El café tiene tueste medio, lo que permite conservar equilibrio en sus características."
+      },
+      {
+        question: "¿Qué proceso se utiliza para este café?",
+        answers: ["Lavado", "Honey", "Natural", "Descafeinado"],
+        correct: 2,
+        explanation: "Correcto. El proceso indicado es natural."
+      },
+      {
+        question: "¿Cuál es el enfoque principal de la experiencia de Manos del Café?",
+        answers: ["Solo vender café", "Crear una competencia deportiva", "Generar un vínculo emocional y humano", "Promover bebidas energéticas"],
+        correct: 2,
+        explanation: "Correcto. La experiencia busca conectar emocionalmente con las personas y destacar el esfuerzo de los productores."
+      },
+      {
+        question: "¿Qué producto artesanal se menciona como parte de la propuesta?",
+        answers: ["Vela de vainilla", "Jabón de glicerina con café y aceite de coco", "Crema de chocolate", "Perfume de frutas"],
+        correct: 1,
+        explanation: "Correcto. El producto es un jabón artesanal de glicerina con café molido y aceite de coco."
+      },
+      {
+        question: "¿Qué función cumple el jabón artesanal de café?",
+        answers: ["Pintar la piel", "Limpiar, exfoliar suavemente e hidratar", "Servir como bebida", "Cambiar el color del cabello"],
+        correct: 1,
+        explanation: "Correcto. El jabón limpia, exfolia suavemente y deja la piel hidratada."
+      },
+      {
+        question: "¿Qué simboliza el concepto de 'las manos que nos unen'?",
+        answers: ["La unión entre productores, familias y visitantes", "Una receta secreta", "Una marca internacional", "Un concurso de baristas"],
+        correct: 0,
+        explanation: "Correcto. El concepto representa la unión humana detrás del café: productores, familias, marcas, comunidades y consumidores."
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    const questionElement = document.getElementById("question");
+    const answersElement = document.getElementById("answers");
+    const feedbackElement = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const scoreElement = document.getElementById("score");
+    const questionNumberElement = document.getElementById("questionNumber");
+    const quizBox = document.getElementById("quizBox");
+    const resultBox = document.getElementById("resultBox");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultText = document.getElementById("resultText");
+
+    function loadQuestion() {
+      answered = false;
+      const current = questions[currentQuestion];
+      questionElement.textContent = current.question;
+      answersElement.innerHTML = "";
+      feedbackElement.textContent = "";
+      nextBtn.style.display = "none";
+      questionNumberElement.textContent = currentQuestion + 1;
+
+      current.answers.forEach((answer, index) => {
+        const button = document.createElement("button");
+        button.textContent = answer;
+        button.classList.add("answer-btn");
+        button.onclick = () => selectAnswer(index, button);
+        answersElement.appendChild(button);
+      });
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+      if (answered) return;
+      answered = true;
+
+      const current = questions[currentQuestion];
+      const buttons = document.querySelectorAll(".answer-btn");
+
+      buttons.forEach((button, index) => {
+        button.disabled = true;
+        if (index === current.correct) {
+          button.classList.add("correct");
+        }
+      });
+
+      if (selectedIndex === current.correct) {
+        score++;
+        scoreElement.textContent = score;
+        feedbackElement.textContent = current.explanation;
+      } else {
+        selectedButton.classList.add("incorrect");
+        feedbackElement.textContent = "Respuesta incorrecta. La respuesta correcta era: " + current.answers[current.correct] + ".";
+      }
+
+      nextBtn.style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      quizBox.style.display = "none";
+      resultBox.style.display = "block";
+
+      if (score >= 7) {
+        resultTitle.textContent = "Experto del corazón cafetalero";
+        resultText.textContent = "Tu resultado demuestra que comprendiste muy bien la historia, el origen y el propósito de Manos del Café. Más allá de responder correctamente, entendiste que el café representa cultura, familia, esfuerzo y oportunidad para muchas personas.";
+      } else if (score >= 4) {
+        resultTitle.textContent = "Conectaste con la experiencia";
+        resultText.textContent = "Tuviste un buen resultado y lograste reconocer varios elementos importantes del café y de la propuesta. Esta experiencia te invita a seguir descubriendo cómo el café puede unir a productores, familias y visitantes.";
+      } else {
+        resultTitle.textContent = "Estás comenzando tu recorrido cafetalero";
+        resultText.textContent = "Este es un buen inicio para acercarte al mundo del café. Cada pregunta representa una oportunidad para conocer mejor el trabajo de los productores y el valor emocional que existe detrás de cada taza.";
+      }
+    }
+
+    function restartGame() {
+      currentQuestion = 0;
+      score = 0;
+      scoreElement.textContent = score;
+      quizBox.style.display = "block";
+      resultBox.style.display = "none";
+      loadQuestion();
+    }
+
+    function scrollToGame() {
+      document.getElementById("game").scrollIntoView({ behavior: "smooth" });
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
